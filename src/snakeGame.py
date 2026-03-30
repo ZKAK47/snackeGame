@@ -17,7 +17,7 @@ CELL_SIZE = 20
 
 previous = []
 
-Rfoods = ["red", "blue", "purple"]
+Rfoods = ["red", "blue", "purple", "black"]
 
 Foods = {
   "red": {
@@ -32,6 +32,11 @@ Foods = {
     "color":"purple",
     "value":-5,
     "delay": 50
+  },
+  "black": {
+    "color":"black",
+    "value":0,
+    "delay": 100
   }
 }
 
@@ -119,7 +124,7 @@ while not game_over:
     if snake.body[0] == food.position:
         value = food.value
         bad = False
-        if value < 0:
+        if value <= 0:
           bad = True
           value = -value
         for _ in range(value):
